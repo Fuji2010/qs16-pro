@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>QS16 Pro Connect</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#172236;--line:#2b3b55;--text:#f3f6fc;--muted:#9eacc1;--mint:#65e0bd}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#14253b,#090f1a 70%);color:var(--text);font:15px system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:22px 16px 48px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{font-weight:850;font-size:22px}.brand span{color:var(--mint)}.sub,.muted{color:var(--muted);font-size:12px}
+.status{border:1px solid #725a32;background:#302819;color:#ffd18a;border-radius:20px;padding:7px 10px;font-size:12px}
+.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.hero{background:linear-gradient(130deg,#1e3b50,#1b2940)}h2{font-size:17px;margin:5px 0 12px}.big{font-size:32px;font-weight:800;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{font-size:26px;font-weight:800;margin:8px 0 2px}
+button{border:0;border-radius:12px;background:var(--mint);color:#092019;font-weight:800;padding:13px 15px;font-size:15px;width:100%;margin:5px 0;cursor:pointer}
+button.secondary{background:#26364f;color:var(--text);border:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.log{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1727;border-radius:12px;padding:12px;font:12px ui-monospace,monospace;color:#c6d5e8;max-height:240px;overflow:auto}
+input,select{background:#0d1727;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px;width:100%}
+.note{background:#282417;border:1px solid #594b2c;border-radius:12px;padding:12px;color:#f0d9a8;font-size:12px;line-height:1.6}
+.tabs{display:flex;gap:6px;overflow:auto;margin:14px 0}.tab{width:auto;white-space:nowrap;background:#1a2940;color:var(--muted);padding:10px 12px}.tab.active{background:var(--mint);color:#092019}
+.page{display:none}.page.active{display:block}
+</style>
+</head>
+<body><main>
+<header class="head"><div><div class="brand">QS16 <span>Pro</span> Connect</div><div class="sub">SH-51C向け・ブラウザー版</div></div><div class="status" id="status">● 未接続</div></header>
+<div class="note">このアプリはブラウザーからBluetooth LE接続を試します。GloryFitとの同時接続は競合する場合があります。最初の確認中はGloryFitを閉じ、ペアリング解除や初期化はしないでください。</div>
+<nav class="tabs">
+<button class="tab active" data-page="home">ホーム</button><button class="tab" data-page="health">健康</button><button class="tab" data-page="training">運動記録</button><button class="tab" data-page="device">接続情報</button>
+</nav>
+<section class="page active" id="home">
+<div class="note" id="secureCheck">実行環境を確認しています…</div><div class="hero"><div class="muted">接続デバイス</div><h2 id="deviceName">QS16 Pro（未接続）</h2><div class="big" id="battery">--%</div><div class="muted">バッテリー残量（標準BLEサービス対応時）</div><button id="connect">BluetoothでQS16 Proに接続</button><button class="secondary" id="disconnect">切断</button></div>
+<div class="grid">
+<div class="card"><div class="muted">心拍数</div><div class="metric" id="heart">--</div><div class="muted">bpm・標準心拍サービス対応時</div></div>
+<div class="card"><div class="muted">歩数</div><div class="metric">--</div><div class="muted">専用通信仕様の確認が必要</div></div>
+<div class="card"><div class="muted">睡眠</div><div class="metric">--</div><div class="muted">専用通信仕様の確認が必要</div></div>
+<div class="card"><div class="muted">運動</div><div class="metric" id="workoutCount">0件</div><div class="muted">このアプリ内の記録</div></div>
+</div>
+</section>
+<section class="page" id="health"><h2>健康データ</h2><div class="card"><div class="row"><span>心拍数</span><b id="heart2">-- bpm</b></div><div class="row"><span>バッテリー</span><b id="battery2">--%</b></div><div class="row"><span>血中酸素</span><b>未対応・未取得</b></div><div class="row"><span>睡眠</span><b>未対応・未取得</b></div></div><p class="muted">健康情報は医療診断の代わりにはなりません。</p></section>
+<section class="page" id="training"><h2>トレーニング記録</h2><div class="card"><label class="muted">種目</label><select id="sport"><option>サッカー</option><option>ランニング</option><option>ウォーキング</option><option>筋力トレーニング</option><option>その他</option></select><p class="muted">時間（分）</p><input id="mins" type="number" min="1" max="600" value="30"><button id="saveWorkout">記録を保存</button></div><div class="card" id="history">記録はまだありません。</div></section>
+<section class="page" id="device"><h2>Bluetooth接続情報</h2><div class="card"><div class="row"><span>デバイス名</span><b id="nameInfo">未接続</b></div><div class="row"><span>接続状態</span><b id="connInfo">未接続</b></div><div class="row"><span>バッテリーサービス</span><b id="batteryService">未確認</b></div><div class="row"><span>心拍サービス</span><b id="heartService">未確認</b></div></div><h2>診断ログ</h2><div class="log" id="log">接続を開始すると結果が表示されます。</div></section>
+
+<section class="page" id="sleep"><h2>睡眠管理</h2><div class="card">
+<div class="row"><span>昨夜の睡眠時間</span><b>未取得</b></div>
+<div class="row"><span>睡眠ステージ</span><b>未取得</b></div>
+<div class="row"><span>睡眠履歴</span><b>ウォッチ通信仕様の確認待ち</b></div>
+<p class="muted">QS16 Proから睡眠データを読み取る専用コマンドが未確認のため、現時点では実測値を表示できません。</p>
+</div></section>
+<section class="page" id="faces"><h2>文字盤カスタマイズ</h2><div class="card">
+<p>文字盤の転送方式・対応ファイル形式を調査中です。</p>
+<div class="row"><span>文字盤一覧の取得</span><b>未対応</b></div>
+<div class="row"><span>画像の転送</span><b>未対応</b></div>
+<div class="row"><span>ウォッチ上での適用</span><b>未対応</b></div>
+<p class="muted">機種固有の転送プロトコルが分かるまでは、ウォッチへデータを送信しません。</p>
+</div></section>
+<section class="page" id="alerts"><h2>通知・LINE連携</h2><div class="card">
+<div class="row"><span>LINE通知</span><b>Android通知アクセス実装が必要</b></div>
+<div class="row"><span>SMS通知</span><b>Android通知アクセス実装が必要</b></div>
+<div class="row"><span>アプリ通知</span><b>Android通知アクセス実装が必要</b></div>
+<p class="muted">通常のWebページだけでは、Androidの通知を読み取ってウォッチへ転送できません。Chrome版では通知連携は未実装です。</p>
+</div></section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);let device=null,server=null,heartChar=null,workouts=JSON.parse(localStorage.getItem('qs16_web_workouts')||'[]');
+const UUID_BATTERY='0000180f-0000-1000-8000-00805f9b34fb',UUID_BATTERY_LEVEL='00002a19-0000-1000-8000-00805f9b34fb';
+const UUID_HEART='0000180d-0000-1000-8000-00805f9b34fb',UUID_HEART_RATE='00002a37-0000-1000-8000-00805f9b34fb';
+const UUID_DEVICE='0000180a-0000-1000-8000-00805f9b34fb';
+function checkSecure(){
+ const ok=window.isSecureContext===true && !!navigator.bluetooth;
+ const el=document.getElementById('secureCheck');
+ el.textContent=ok
+ ? 'Web Bluetoothを利用できる安全な環境です。接続ボタンからQS16 Proを探せます。'
+ : 'このページではBluetooth接続を開始できません。ChromeのWeb BluetoothにはHTTPSなどの安全なページが必要です。content:// やローカルファイルでは利用できません。';
+ el.style.border='1px solid '+(ok?'#286254':'#725a32');
+}
+function log(s){$('log').textContent=new Date().toLocaleTimeString()+' '+s+'\n'+$('log').textContent}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page))});
+function setConnected(on){$('status').textContent=on?'● 接続中':'● 未接続';$('status').style.color=on?'#65e0bd':'#ffd18a';$('connInfo').textContent=on?'接続中':'未接続'}
+async function connect(){
+ if(!navigator.bluetooth){alert('このブラウザーではWeb Bluetoothが使えません。Android版Chromeの最新版で開いてください。');return}
+ try{
+  log('Bluetoothデバイス選択を開始');
+  device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[UUID_BATTERY,UUID_HEART,UUID_DEVICE]});
+  $('deviceName').textContent=device.name||'名称不明デバイス';$('nameInfo').textContent=device.name||'名称不明';
+  device.addEventListener('gattserverdisconnected',()=>{setConnected(false);log('GATT切断')});
+  server=await device.gatt.connect();setConnected(true);log('GATT接続成功');
+  await readBattery();await setupHeart();await inspectDeviceInfo();
+ }catch(e){log('エラー: '+e.name+' / '+e.message);alert('接続できませんでした: '+e.message)}
+}
+async function readBattery(){try{const s=await server.getPrimaryService(UUID_BATTERY);const c=await s.getCharacteristic(UUID_BATTERY_LEVEL);const v=await c.readValue();const n=v.getUint8(0);$('battery').textContent=n+'%';$('battery2').textContent=n+'%';$('batteryService').textContent='取得成功';log('バッテリー残量: '+n+'%')}catch(e){$('batteryService').textContent='非公開または非対応';log('標準バッテリーサービスを取得できません: '+e.message)}}
+async function setupHeart(){try{const s=await server.getPrimaryService(UUID_HEART);heartChar=await s.getCharacteristic(UUID_HEART_RATE);await heartChar.startNotifications();heartChar.addEventListener('characteristicvaluechanged',ev=>{const v=ev.target.value;const flags=v.getUint8(0);const bpm=(flags&1)?v.getUint16(1,true):v.getUint8(1);$('heart').textContent=bpm+' bpm';$('heart2').textContent=bpm+' bpm'});$('heartService').textContent='通知待機中';log('心拍サービスを購読中')}catch(e){$('heartService').textContent='非公開または非対応';log('標準心拍サービスを取得できません: '+e.message)}}
+async function inspectDeviceInfo(){try{const s=await server.getPrimaryService(UUID_DEVICE);log('標準デバイス情報サービスあり')}catch(e){log('標準デバイス情報サービスなし、またはアクセス不可')}}
+$('connect').onclick=connect;
+$('disconnect').onclick=()=>{if(device?.gatt?.connected)device.gatt.disconnect();setConnected(false)};
+function render(){ $('workoutCount').textContent=workouts.length+'件';$('history').innerHTML=workouts.length?workouts.map(w=>`<div class="row"><span>${w.sport}<br><small>${w.date}</small></span><b>${w.mins}分</b></div>`).join(''):'記録はまだありません。'}
+$('saveWorkout').onclick=()=>{const mins=Number($('mins').value);if(!Number.isInteger(mins)||mins<1||mins>600){alert('1〜600分で入力してください');return}workouts.unshift({sport:$('sport').value,mins,date:new Date().toLocaleString('ja-JP')});localStorage.setItem('qs16_web_workouts',JSON.stringify(workouts));render()};
+checkSecure();render();
+</script></body></html>
